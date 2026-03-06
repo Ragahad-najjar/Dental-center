@@ -33,10 +33,9 @@ const UserNavBar = () => {
 
   const links = [
     { path: '/User', label: 'Dashboard', icon: <FaTooth className="nav-icon" /> },
-    { path: '/User/book', label: 'Book Appointment', icon: <Calendar className="nav-icon" /> },
-    { path: '/User/appointments', label: 'My Appointments', icon: <Clock className="nav-icon" /> },
-   /*  { path: '/User/profile', label: 'Profile', icon: <User className="nav-icon" /> },
-    { path: '/User/records', label: 'Medical Records', icon: <FileText className="nav-icon" /> } */
+    { path: '/User/appointments', label: 'Book Appointment', icon:  <Calendar className="nav-icon" /> },
+    { path: '/User/profile', label: 'Profile', icon: <User className="nav-icon" /> },
+    { path: '/User/records', label: 'Medical Records', icon: <FileText className="nav-icon" /> } 
   ];
 
   return (

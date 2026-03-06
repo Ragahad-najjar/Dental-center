@@ -1,0 +1,1028 @@
+.uprofile {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  padding-top: 4rem;
+  font-family: 'Inter', sans-serif;
+  position: relative;
+}
+
+/* ===== Success Message ===== */
+.uprofile-success-message {
+  position: fixed;
+  top: 6rem;
+  right: 2rem;
+  background: #10b981;
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: 0 20px 25px -5px rgba(16, 185, 129, 0.3);
+  z-index: 1000;
+}
+
+.uprofile-success-icon {
+  font-size: 1.25rem;
+}
+
+/* ===== Header with Cover ===== */
+.uprofile-header {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.uprofile-cover {
+  height: 250px;
+  background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.uprofile-cover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.1"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
+}
+
+.uprofile-cover-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%);
+}
+
+.uprofile-header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  margin-top: -80px;
+  display: flex;
+  align-items: flex-end;
+  gap: 2rem;
+}
+
+/* ===== Avatar ===== */
+.uprofile-avatar-wrapper {
+  position: relative;
+  z-index: 10;
+}
+
+.uprofile-avatar {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 6px solid white;
+  box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== Header Info ===== */
+.uprofile-header-info {
+  flex: 1;
+  margin-bottom: 1.5rem;
+}
+
+.uprofile-name {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.uprofile-badges {
+  display: flex;
+  gap: 1rem;
+}
+
+.uprofile-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  background: #2563eb;
+  color: white;
+  backdrop-filter: blur(10px);
+  border: 1px solid #93c5fd;
+}
+
+.uprofile-badge.premium {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  border: none;
+}
+
+.uprofile-edit-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  background: white;
+  border: none;
+  border-radius: 50px;
+  color: #2563eb;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.2);
+  margin-bottom: 1.5rem;
+}
+
+.uprofile-edit-profile:hover {
+  background: #f8fafc;
+}
+
+/* ===== Stats Row ===== */
+.uprofile-stats {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.uprofile-stat-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid #e2e8f0;
+  position: relative;
+  overflow: hidden;
+}
+
+.uprofile-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+}
+
+.uprofile-stat-card.blue::before { background: #2563eb; }
+.uprofile-stat-card.yellow::before { background: #f59e0b; }
+.uprofile-stat-card.purple::before { background: #9333ea; }
+.uprofile-stat-card.green::before { background: #10b981; }
+
+.uprofile-stat-card:hover {
+  box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.1);
+}
+
+.uprofile-stat-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.uprofile-stat-card.blue .uprofile-stat-icon {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.uprofile-stat-card.yellow .uprofile-stat-icon {
+  background: #fef3c7;
+  color: #f59e0b;
+}
+
+.uprofile-stat-card.purple .uprofile-stat-icon {
+  background: #f3e8ff;
+  color: #9333ea;
+}
+
+.uprofile-stat-card.green .uprofile-stat-icon {
+  background: #d1fae5;
+  color: #10b981;
+}
+
+.uprofile-stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.uprofile-stat-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.uprofile-stat-label {
+  font-size: 0.875rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* ===== Main Grid ===== */
+.uprofile-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 1.5rem;
+}
+
+/* ===== Cards ===== */
+.uprofile-card {
+  background: white;
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid #e2e8f0;
+}
+
+.uprofile-card:hover {
+  box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.1);
+  border-color: #bfdbfe;
+}
+
+.uprofile-card.highlight {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  border: none;
+}
+
+.uprofile-card.highlight .uprofile-card-header h3 {
+  color: white;
+}
+
+.uprofile-card.highlight .uprofile-view-all {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.uprofile-card.highlight .uprofile-view-all:hover {
+  color: white;
+}
+
+.uprofile-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.uprofile-card-header h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.uprofile-view-all {
+  color: #2563eb;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.uprofile-view-all:hover {
+  text-decoration: underline;
+}
+
+/* ===== Quick Info ===== */
+.uprofile-quick-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.uprofile-info-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+}
+
+.uprofile-info-item:hover {
+  background: #f8fafc;
+}
+
+.uprofile-info-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.uprofile-info-icon.blue {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.uprofile-info-icon.green {
+  background: #d1fae5;
+  color: #10b981;
+}
+
+.uprofile-info-icon.purple {
+  background: #f3e8ff;
+  color: #9333ea;
+}
+
+.uprofile-info-icon.orange {
+  background: #ffedd5;
+  color: #f97316;
+}
+
+.uprofile-info-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.uprofile-info-label {
+  font-size: 0.75rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.uprofile-info-value {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #0f172a;
+}
+
+/* ===== Medical Grid ===== */
+.uprofile-medical-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.uprofile-medical-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: #f8fafc;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+}
+
+.uprofile-medical-icon {
+  font-size: 1.25rem;
+}
+
+.uprofile-medical-icon.blood { color: #dc2626; }
+.uprofile-medical-icon.gender { color: #2563eb; }
+.uprofile-medical-icon.heart { color: #e11d48; }
+.uprofile-medical-icon.pills { color: #7c3aed; }
+
+.uprofile-medical-label {
+  display: block;
+  font-size: 0.7rem;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.uprofile-medical-value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* ===== Insurance ===== */
+.uprofile-insurance {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.uprofile-insurance-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px dashed #e2e8f0;
+}
+
+.uprofile-insurance-row:last-child {
+  border-bottom: none;
+}
+
+.uprofile-insurance-row span {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.uprofile-insurance-row strong {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+/* ===== Emergency Contact ===== */
+.uprofile-emergency {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.uprofile-emergency-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+}
+
+.uprofile-emergency-item span {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.uprofile-emergency-item strong {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+/* ===== Next Appointment ===== */
+.uprofile-next-appointment {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+}
+
+.uprofile-appointment-date {
+  text-align: center;
+  min-width: 80px;
+}
+
+.uprofile-date-day {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: white;
+  line-height: 1;
+}
+
+.uprofile-date-month {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+  text-transform: uppercase;
+}
+
+.uprofile-appointment-details h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+.uprofile-appointment-details p {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+}
+
+/* ===== Appointments List ===== */
+.uprofile-appointments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.uprofile-appointment-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem;
+  background: #f8fafc;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+}
+
+.uprofile-appointment-row:hover {
+  background: #f1f5f9;
+}
+
+.uprofile-appointment-date-sm {
+  text-align: center;
+  min-width: 60px;
+}
+
+.uprofile-sm-day {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #2563eb;
+  line-height: 1;
+}
+
+.uprofile-sm-month {
+  font-size: 0.7rem;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.uprofile-appointment-info {
+  flex: 1;
+}
+
+.uprofile-appointment-service {
+  display: block;
+  font-weight: 600;
+  color: #0f172a;
+  font-size: 0.95rem;
+}
+
+.uprofile-appointment-time {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-right: 0.5rem;
+}
+
+.uprofile-appointment-doctor {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.uprofile-appointment-action {
+  padding: 0.25rem 0.75rem;
+  background: transparent;
+  border: 1px solid #2563eb;
+  color: #2563eb;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.uprofile-appointment-action:hover {
+  background: #2563eb;
+  color: white;
+}
+
+/* ===== Invoices List ===== */
+.uprofile-invoices-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.uprofile-invoice-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  background: #f8fafc;
+  border-radius: 0.5rem;
+}
+
+.uprofile-invoice-service {
+  display: block;
+  font-weight: 500;
+  color: #0f172a;
+  font-size: 0.9rem;
+}
+
+.uprofile-invoice-date {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.uprofile-invoice-right {
+  text-align: right;
+}
+
+.uprofile-invoice-amount {
+  display: block;
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 0.95rem;
+}
+
+.uprofile-invoice-status {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 1rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.uprofile-invoice-status.paid {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+/* ===== Timeline ===== */
+.uprofile-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.uprofile-timeline-item {
+  display: flex;
+  gap: 1rem;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.uprofile-timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 24px;
+  bottom: -16px;
+  width: 2px;
+  background: #e2e8f0;
+}
+
+.uprofile-timeline-item:last-child::before {
+  display: none;
+}
+
+.uprofile-timeline-dot {
+  position: absolute;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 0 0 2px #e2e8f0;
+}
+
+.uprofile-timeline-dot.blue { background: #2563eb; }
+.uprofile-timeline-dot.green { background: #10b981; }
+.uprofile-timeline-dot.purple { background: #9333ea; }
+.uprofile-timeline-dot.orange { background: #f97316; }
+
+.uprofile-timeline-content {
+  flex: 1;
+}
+
+.uprofile-timeline-content p {
+  font-size: 0.95rem;
+  color: #0f172a;
+  margin-bottom: 0.25rem;
+}
+
+.uprofile-timeline-content span {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+/* ===== Quick Actions Bar ===== */
+.uprofile-actions-bar {
+  max-width: 1200px;
+  margin: 3rem auto 0;
+  padding: 2rem;
+  background: white;
+  border-radius: 2rem 2rem 0 0;
+  border: 1px solid #e2e8f0;
+  border-bottom: none;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.uprofile-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  background: white;
+}
+
+.uprofile-action-btn:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.uprofile-action-btn.primary {
+  background: #2563eb;
+  color: white;
+  border: none;
+}
+
+.uprofile-action-btn.primary:hover {
+  background: #1d4ed8;
+}
+
+/* ===== Modal ===== */
+.uprofile-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 1rem;
+}
+
+.uprofile-modal {
+  background: white;
+  border-radius: 2rem;
+  max-width: 800px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.uprofile-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.uprofile-modal-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.uprofile-modal-close {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: #f1f5f9;
+  border: none;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.uprofile-modal-close:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.uprofile-modal-body {
+  padding: 2rem;
+}
+
+/* Edit Avatar Section */
+.uprofile-edit-avatar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.uprofile-edit-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid white;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+}
+
+.uprofile-edit-avatar-btn {
+  position: absolute;
+  bottom: 0;
+  right: 50%;
+  transform: translateX(50%);
+  width: 2.5rem;
+  height: 2.5rem;
+  background: #2563eb;
+  border: 3px solid white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  cursor: pointer;
+}
+
+.uprofile-edit-avatar-btn:hover {
+  background: #1d4ed8;
+}
+
+/* Edit Form */
+.uprofile-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.uprofile-edit-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.uprofile-edit-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.uprofile-edit-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.uprofile-edit-input,
+.uprofile-edit-select {
+  padding: 0.75rem 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 0.75rem;
+  font-size: 0.95rem;
+  background: white;
+}
+
+.uprofile-edit-input:focus,
+.uprofile-edit-select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.uprofile-edit-select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1rem;
+}
+
+.uprofile-edit-section-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 2px solid #e2e8f0;
+}
+
+/* Modal Footer */
+.uprofile-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.uprofile-modal-cancel {
+  padding: 0.75rem 1.5rem;
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 0.75rem;
+  color: #64748b;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.uprofile-modal-cancel:hover {
+  background: #f1f5f9;
+}
+
+.uprofile-modal-save {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: #2563eb;
+  border: none;
+  border-radius: 0.75rem;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.uprofile-modal-save:hover {
+  background: #1d4ed8;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 1024px) {
+  .uprofile-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .uprofile-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .uprofile-header-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .uprofile-badges {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .uprofile-cover {
+    height: 180px;
+  }
+  
+  .uprofile-avatar {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .uprofile-name {
+    font-size: 2rem;
+  }
+  
+  .uprofile-medical-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .uprofile-actions-bar {
+    flex-direction: column;
+    padding: 1.5rem;
+  }
+  
+  .uprofile-action-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .uprofile-modal {
+    border-radius: 1.5rem;
+  }
+  
+  .uprofile-edit-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .uprofile-modal-footer {
+    flex-direction: column-reverse;
+  }
+  
+  .uprofile-modal-cancel,
+  .uprofile-modal-save {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .uprofile-success-message {
+    top: 5rem;
+    right: 1rem;
+    left: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .uprofile-stats {
+    grid-template-columns: 1fr;
+  }
+  
+  .uprofile-header-content {
+    padding: 0 1rem;
+  }
+  
+  .uprofile-card {
+    padding: 1rem;
+  }
+  
+  .uprofile-appointment-row {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .uprofile-appointment-info {
+    text-align: center;
+  }
+}

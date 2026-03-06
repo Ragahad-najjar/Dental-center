@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { HiMenu, HiX } from 'react-icons/hi';
 import { FaTooth } from 'react-icons/fa';
-import { Calendar, Users, Clock, Settings, LogOut, Activity, User } from 'lucide-react';
-import './navbar.css';
+import { Calendar, Users, Settings, LogOut, Activity, User } from 'lucide-react';
+import './NavBar.css';
 
 const DoctorNavBar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -34,9 +34,8 @@ const DoctorNavBar = () => {
   const links = [
     { path: '/Doctor', label: 'Dashboard', icon: <Activity className="nav-icon" /> },
     { path: '/Doctor/appointments', label: 'Appointments', icon: <Calendar className="nav-icon" /> },
-    { path: '/Doctor/schedule', label: 'Schedule', icon: <Clock className="nav-icon" /> },
-    { path: '/Doctor/patients', label: 'Patients', icon: <Users className="nav-icon" /> },
-    { path: '/Doctor/settings', label: 'Settings', icon: <Settings className="nav-icon" /> }
+    { path: '/Doctor/services', label: 'Services', icon: <Users className="nav-icon" /> },
+    { path: '/Doctor/profile', label: 'Profile', icon: <User className="nav-icon" />  }
   ];
 
   return (
@@ -74,11 +73,11 @@ const DoctorNavBar = () => {
             </div>
             
             <div className="nav-dropdown">
-              <Link to="/doctor/profile" className="nav-dropdown-item" onClick={() => setMenuOpen(false)}>
+              <Link to="#" className="nav-dropdown-item" onClick={() => setMenuOpen(false)}>
                 <User size={16} />
                 Profile
               </Link>
-              <Link to="/doctor/settings" className="nav-dropdown-item" onClick={() => setMenuOpen(false)}>
+              <Link to="#" className="nav-dropdown-item" onClick={() => setMenuOpen(false)}>
                 <Settings size={16} />
                 Settings
               </Link>

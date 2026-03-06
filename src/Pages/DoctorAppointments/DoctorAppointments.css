@@ -1,0 +1,893 @@
+.dra-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  padding: 5rem 2rem 2rem;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ===== Header ===== */
+.dra-header {
+  max-width: 1400px;
+  margin: 0 auto 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dra-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.25rem;
+}
+
+.dra-subtitle {
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+.dra-new-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.dra-new-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.3);
+}
+
+/* ===== Stats Cards ===== */
+.dra-stats-grid {
+  max-width: 1400px;
+  margin: 0 auto 2rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.dra-stat-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid #e2e8f0;
+  transition: all 0.2s;
+}
+
+.dra-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.dra-stat-card.blue { border-left: 4px solid #2563eb; }
+.dra-stat-card.green { border-left: 4px solid #10b981; }
+.dra-stat-card.orange { border-left: 4px solid #f97316; }
+.dra-stat-card.red { border-left: 4px solid #ef4444; }
+
+.dra-stat-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.dra-stat-card.blue .dra-stat-icon {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.dra-stat-card.green .dra-stat-icon {
+  background: #d1fae5;
+  color: #10b981;
+}
+
+.dra-stat-card.orange .dra-stat-icon {
+  background: #ffedd5;
+  color: #f97316;
+}
+
+.dra-stat-card.red .dra-stat-icon {
+  background: #fee2e2;
+  color: #ef4444;
+}
+
+.dra-stat-value {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.dra-stat-label {
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+/* ===== Filters ===== */
+.dra-filters {
+  max-width: 1400px;
+  margin: 0 auto 2rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: white;
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+}
+
+.dra-search-box {
+  flex: 1;
+  position: relative;
+  min-width: 300px;
+}
+
+.dra-search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+}
+
+.dra-search-input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 0.75rem;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+}
+
+.dra-search-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.dra-filter-group {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.dra-filter-item {
+  position: relative;
+  min-width: 160px;
+}
+
+.dra-filter-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.dra-date-input,
+.dra-select-input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 0.75rem;
+  font-size: 0.95rem;
+  background: white;
+  transition: all 0.2s;
+}
+
+.dra-select-input {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1rem;
+}
+
+.dra-date-input:focus,
+.dra-select-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.dra-filter-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: #f1f5f9;
+  border: 2px solid #e2e8f0;
+  border-radius: 0.75rem;
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.dra-filter-btn:hover {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+}
+
+/* ===== Table ===== */
+.dra-table-container {
+  max-width: 1400px;
+  margin: 0 auto 1.5rem;
+  background: white;
+  border-radius: 1.5rem;
+  border: 1px solid #e2e8f0;
+  overflow-x: auto;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.dra-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1200px;
+}
+
+.dra-table th {
+  background: #f8fafc;
+  padding: 1rem 1.5rem;
+  text-align: left;
+  font-weight: 700;
+  color: #475569;
+  font-size: 0.9rem;
+  border-bottom: 2px solid #e2e8f0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.dra-table td {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #f1f5f9;
+  color: #1f2937;
+  font-size: 0.95rem;
+}
+
+.dra-table tr:hover {
+  background: #f8fafc;
+}
+
+/* Patient Cell */
+.dra-patient-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.dra-patient-avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e2e8f0;
+}
+
+.dra-patient-name {
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.25rem;
+}
+
+.dra-patient-id {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+/* Date Time */
+.dra-datetime {
+  display: flex;
+  flex-direction: column;
+}
+
+.dra-date {
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 0.25rem;
+}
+
+.dra-time {
+  font-size: 0.85rem;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 0.2rem 0.5rem;
+  border-radius: 1rem;
+  display: inline-block;
+  width: fit-content;
+}
+
+/* Service */
+.dra-service {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dra-service-icon {
+  color: #2563eb;
+  font-size: 0.9rem;
+}
+
+.dra-duration {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: #f1f5f9;
+  border-radius: 1rem;
+  font-size: 0.8rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+/* Contact */
+.dra-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.dra-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.dra-contact-icon {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+/* Insurance */
+.dra-insurance {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: #f1f5f9;
+  border-radius: 1rem;
+  font-size: 0.8rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+/* Status Badge */
+.dra-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 2rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.dra-status-badge.confirmed {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.dra-status-badge.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.dra-status-badge.cancelled {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Actions */
+.dra-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.dra-action-btn {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.5rem;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: white;
+  font-size: 0.9rem;
+}
+
+.dra-action-btn.accept {
+  background: #10b981;
+}
+
+.dra-action-btn.decline {
+  background: #ef4444;
+}
+
+.dra-action-btn.reminder {
+  background: #f97316;
+}
+
+.dra-action-btn.edit {
+  background: #8b5cf6;
+}
+
+.dra-action-btn.delete {
+  background: #6b7280;
+}
+
+.dra-action-btn:hover {
+  transform: scale(1.1);
+  filter: brightness(1.1);
+}
+
+.dra-cancelled-label {
+  color: #ef4444;
+  font-weight: 600;
+  font-size: 0.85rem;
+  background: #fee2e2;
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  display: inline-block;
+}
+
+/* Empty State */
+.dra-empty {
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.dra-empty-icon {
+  font-size: 3rem;
+  color: #cbd5e1;
+  margin-bottom: 1rem;
+}
+
+.dra-empty h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+}
+
+.dra-empty p {
+  color: #64748b;
+}
+
+/* Table Footer */
+.dra-table-footer {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: white;
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+}
+
+.dra-showing {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.dra-export-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.dra-export-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  color: #475569;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.dra-export-btn:hover {
+  background: #e2e8f0;
+}
+
+/* ===== Modal Styles ===== */
+.dra-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.dra-modal {
+  background: white;
+  border-radius: 1.5rem;
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.dra-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.dra-modal-header h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.dra-modal-close {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: #f1f5f9;
+  border: none;
+  color: #64748b;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.dra-modal-close:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.dra-modal-body {
+  padding: 2rem;
+}
+
+/* Form Elements */
+.dra-form-group {
+  margin-bottom: 1.25rem;
+}
+
+.dra-form-group label {
+  display: block;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.dra-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 0.75rem;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+}
+
+.dra-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.dra-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.dra-textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 0.75rem;
+  font-size: 0.95rem;
+  resize: vertical;
+  font-family: 'Inter', sans-serif;
+}
+
+.dra-textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Reminder Patient */
+.dra-reminder-patient {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: #f8fafc;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+}
+
+.dra-reminder-patient img {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.dra-reminder-patient h4 {
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.25rem;
+}
+
+.dra-reminder-patient p {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+/* Reminder Options */
+.dra-reminder-options {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.dra-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #475569;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.dra-checkbox input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  cursor: pointer;
+  accent-color: #2563eb;
+}
+
+/* Cancel Warning */
+.dra-cancel-warning {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: #fef3c7;
+  border-radius: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.dra-warning-icon {
+  font-size: 1.5rem;
+  color: #f59e0b;
+}
+
+.dra-cancel-warning p {
+  color: #92400e;
+  font-weight: 600;
+}
+
+/* Modal Footer */
+.dra-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.dra-modal-cancel {
+  padding: 0.75rem 1.5rem;
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 0.75rem;
+  color: #64748b;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.dra-modal-cancel:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.dra-modal-save {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: #2563eb;
+  border: none;
+  border-radius: 0.75rem;
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.dra-modal-save:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.3);
+}
+
+.dra-modal-send {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: #f97316;
+  border: none;
+  border-radius: 0.75rem;
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.dra-modal-send:hover {
+  background: #ea580c;
+}
+
+.dra-modal-delete {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: #ef4444;
+  border: none;
+  border-radius: 0.75rem;
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.dra-modal-delete:hover {
+  background: #dc2626;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .dra-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .dra-filters {
+    flex-direction: column;
+  }
+  
+  .dra-search-box {
+    min-width: auto;
+  }
+  
+  .dra-filter-group {
+    flex-direction: column;
+  }
+  
+  .dra-filter-item {
+    min-width: auto;
+  }
+  
+  .dra-form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .dra-page {
+    padding: 5rem 1rem 1rem;
+  }
+  
+  .dra-header {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+  
+  .dra-stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .dra-table-footer {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+  
+  .dra-export-actions {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .dra-modal {
+    border-radius: 1rem;
+  }
+  
+  .dra-modal-footer {
+    flex-direction: column-reverse;
+  }
+  
+  .dra-modal-cancel,
+  .dra-modal-save,
+  .dra-modal-send,
+  .dra-modal-delete {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .dra-reminder-options {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .dra-stat-card {
+    padding: 1rem;
+  }
+  
+  .dra-stat-value {
+    font-size: 1.5rem;
+  }
+  
+  .dra-table th,
+  .dra-table td {
+    padding: 0.75rem;
+  }
+  
+  .dra-patient-cell {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .dra-contact-item {
+    flex-direction: column;
+    text-align: center;
+  }
+}

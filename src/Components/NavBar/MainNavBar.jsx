@@ -60,9 +60,6 @@ const MainNavBar = () => {
           </ul>
 
           <div className="nav-actions">
-            <Link to="#" className="nav-btn nav-btn-outline" >
-              Patient Login
-            </Link>
             <Link to="/login" className="nav-btn nav-btn-primary" >
               Doctor Login
             </Link>
