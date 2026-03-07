@@ -41,9 +41,9 @@ const DoctorNavBar = () => {
   return (
     <header className={`nav-header ${scrolled ? 'scrolled' : ''}`}>
       <div className="nav-container">
-        <Link to="/doctor" className="nav-logo" onClick={() => setMenuOpen(false)}>
+        <Link to="#" className="nav-logo" onClick={() => setMenuOpen(false)}>
           <FaTooth className="nav-logo-icon" />
-          <span className="nav-logo-text">Dr. Sinan Dental Clinic</span>
+          <span className="nav-logo-text">Dr. Dental Clinic</span>
         </Link>
 
         <button className="nav-mobile-toggle" onClick={() => setMenuOpen(!menuOpen)}>

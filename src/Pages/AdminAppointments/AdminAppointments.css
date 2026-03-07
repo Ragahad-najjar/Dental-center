@@ -1,0 +1,609 @@
+/* ===== Admin Appointments Management ===== */
+.adma-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  padding: 5rem 2rem 2rem;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ===== Header ===== */
+.adma-header {
+  max-width: 1400px;
+  margin: 0 auto 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.adma-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.25rem;
+}
+
+.adma-subtitle {
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+.adma-header-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.adma-export-btn,
+.adma-print-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border: none;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.adma-export-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.adma-export-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.3);
+}
+
+.adma-print-btn {
+  background: white;
+  color: #2563eb;
+  border: 1px solid #2563eb;
+}
+
+.adma-print-btn:hover {
+  background: #eff6ff;
+  transform: translateY(-2px);
+}
+
+/* ===== Stats Cards ===== */
+.adma-stats-grid {
+  max-width: 1400px;
+  margin: 0 auto 2rem;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1rem;
+}
+
+.adma-stat-card {
+  background: white;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid #e2e8f0;
+  transition: all 0.2s;
+}
+
+.adma-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.adma-stat-card.blue { border-left: 4px solid #2563eb; }
+.adma-stat-card.green { border-left: 4px solid #10b981; }
+.adma-stat-card.orange { border-left: 4px solid #f97316; }
+.adma-stat-card.red { border-left: 4px solid #ef4444; }
+.adma-stat-card.purple { border-left: 4px solid #8b5cf6; }
+.adma-stat-card.yellow { border-left: 4px solid #f59e0b; }
+
+.adma-stat-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.adma-stat-card.blue .adma-stat-icon {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.adma-stat-card.green .adma-stat-icon {
+  background: #d1fae5;
+  color: #10b981;
+}
+
+.adma-stat-card.orange .adma-stat-icon {
+  background: #ffedd5;
+  color: #f97316;
+}
+
+.adma-stat-card.red .adma-stat-icon {
+  background: #fee2e2;
+  color: #ef4444;
+}
+
+.adma-stat-card.purple .adma-stat-icon {
+  background: #f3e8ff;
+  color: #8b5cf6;
+}
+
+.adma-stat-card.yellow .adma-stat-icon {
+  background: #fef3c7;
+  color: #f59e0b;
+}
+
+.adma-stat-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.adma-stat-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.adma-stat-label {
+  font-size: 0.7rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ===== Filters ===== */
+.adma-filters {
+  max-width: 1400px;
+  margin: 0 auto 2rem;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+}
+
+.adma-search-box {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.adma-search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+}
+
+.adma-search-input {
+  width: 100%;
+  padding: 0.875rem 1rem 0.875rem 2.5rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 0.75rem;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+}
+
+.adma-search-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.adma-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.adma-filter {
+  position: relative;
+  flex: 1;
+  min-width: 160px;
+}
+
+.adma-filter-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  z-index: 1;
+}
+
+.adma-date-input,
+.adma-select {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 0.75rem;
+  font-size: 0.95rem;
+  background: white;
+  transition: all 0.2s;
+}
+
+.adma-select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1rem;
+}
+
+.adma-date-input:focus,
+.adma-select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.adma-reset-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: #f1f5f9;
+  border: 2px solid #e2e8f0;
+  border-radius: 0.75rem;
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.adma-reset-btn:hover {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+}
+
+/* ===== Table Styles ===== */
+.adma-table-container {
+  max-width: 1400px;
+  margin: 0 auto 1.5rem;
+  background: white;
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.adma-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  min-width: 1000px;
+}
+
+/* Header Styles */
+.adma-table thead {
+  background-color: #f8fafc;
+}
+
+.adma-table th {
+  padding: 1rem 1.5rem;
+  text-align: left;
+  font-weight: 700;
+  color: #475569;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background-color: #f8fafc;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+/* Body Styles */
+.adma-table td {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #f1f5f9;
+  color: #1f2937;
+  font-size: 0.95rem;
+  background-color: white;
+}
+
+.adma-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.adma-table tbody tr:hover td {
+  background-color: #f8fafc;
+}
+
+/* ===== Patient Cell ===== */
+.adma-patient-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.adma-patient-avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e2e8f0;
+}
+
+.adma-patient-info {
+  flex: 1;
+}
+
+.adma-patient-name {
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.25rem;
+}
+
+.adma-patient-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.adma-patient-details span {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* ===== Doctor Cell ===== */
+.adma-doctor-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.adma-doctor-avatar {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.adma-doctor-name {
+  font-weight: 600;
+  color: #2563eb;
+}
+
+/* ===== Date Time ===== */
+.adma-datetime {
+  display: flex;
+  flex-direction: column;
+}
+
+.adma-date {
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 0.25rem;
+}
+
+.adma-time {
+  font-size: 0.8rem;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* ===== Service ===== */
+.adma-service {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.adma-service-icon {
+  color: #2563eb;
+  font-size: 0.9rem;
+}
+
+/* ===== Amount ===== */
+.adma-amount {
+  font-weight: 700;
+  color: #10b981;
+}
+
+/* ===== Status Badges ===== */
+.adma-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 2rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.adma-status-badge.confirmed {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.adma-status-badge.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.adma-status-badge.cancelled {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* ===== Empty State ===== */
+.adma-empty {
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.adma-empty-icon {
+  font-size: 3rem;
+  color: #cbd5e1;
+  margin-bottom: 1rem;
+}
+
+.adma-empty h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+}
+
+.adma-empty p {
+  color: #64748b;
+}
+
+/* ===== Pagination ===== */
+.adma-pagination {
+  max-width: 1400px;
+  margin: 2rem auto 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.adma-pagination-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid #e2e8f0;
+  background: white;
+  color: #475569;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.adma-pagination-btn:hover:not(:disabled) {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+.adma-pagination-btn.active {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+.adma-pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== Table Footer ===== */
+.adma-table-footer {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: white;
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+}
+
+.adma-showing {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1200px) {
+  .adma-stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .adma-table {
+    min-width: 900px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .adma-filter-group {
+    flex-direction: column;
+  }
+  
+  .adma-filter {
+    width: 100%;
+  }
+  
+  .adma-reset-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .adma-page {
+    padding: 5rem 1rem 1rem;
+  }
+  
+  .adma-header {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+  
+  .adma-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .adma-table th,
+  .adma-table td {
+    padding: 0.75rem;
+  }
+  
+  .adma-table {
+    min-width: 800px;
+  }
+  
+  .adma-patient-cell {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .adma-patient-details {
+    align-items: center;
+  }
+  
+  .adma-doctor-cell {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .adma-pagination {
+    flex-wrap: wrap;
+  }
+  
+  .adma-table-footer {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .adma-stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .adma-table {
+    min-width: 700px;
+  }
+}

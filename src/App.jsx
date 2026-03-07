@@ -14,6 +14,10 @@ import DoctorDashboard from './Pages/DoctorDashboard/DoctorDashboard'
 import DoctorProfile from './Pages/DoctorProfile/DoctorProfile'
 import DoctorAppointments from './Pages/DoctorAppointments/DoctorAppointments'
 import DoctorServices from './Pages/DoctorServices/DoctorServices'
+import AdminDashboard from './Pages/AdminDashboard/AdminDashboard'
+import AdminDoctors from './Pages/AdminDoctorsManagment/AdminDoctors'
+import AdminAppointments from './Pages/AdminAppointments/AdminAppointments'
+import AdminProfile from './Pages/AdminProfile/AdminProfile'
 function App() {
   return (
     < div className='App'>
@@ -32,7 +36,12 @@ function App() {
         <Route path='/Doctor' element={<DoctorDashboard />} /> 
         <Route path='/Doctor/profile' element={<DoctorProfile/>} /> 
         <Route path='/Doctor/appointments' element={<DoctorAppointments/>} /> 
-           <Route path='/Doctor/services' element={<DoctorServices/>} /> 
+        <Route path='/Doctor/services' element={<DoctorServices/>} /> 
+        {/* Admin Route */}
+        <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/admin/doctors" element={<AdminDoctors />} />
+        <Route path="/admin/appointments" element={<AdminAppointments />} />
+        <Route path="/Admin/profile" element={<AdminProfile />} />
       </Routes>
       <Footer/>
       </div>

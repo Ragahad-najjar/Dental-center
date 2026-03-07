@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { HiMenu, HiX } from 'react-icons/hi';
 import { FaTooth } from 'react-icons/fa';
-import {  Activity, Calendar, Clock, User, FileText, Settings, LogOut } from 'lucide-react';
+import {  Activity, Calendar,  User, Settings, LogOut } from 'lucide-react';
 import './NavBar.css';
 
 const UserNavBar = () => {
@@ -35,8 +35,7 @@ const UserNavBar = () => {
     { path: '/User', label: 'Dashboard', icon: <FaTooth className="nav-icon" /> },
     { path: '/User/appointments', label: 'Book Appointment', icon:  <Calendar className="nav-icon" /> },
     { path: '/User/profile', label: 'Profile', icon: <User className="nav-icon" /> },
-    { path: '/User/records', label: 'Medical Records', icon: <FileText className="nav-icon" /> } 
-  ];
+      ];
 
   return (
     <header className={`nav-header ${scrolled ? 'scrolled' : ''}`}>
